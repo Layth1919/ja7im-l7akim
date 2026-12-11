@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Man of the match | جحيم الحكيم</title>
+  <link rel="icon" type="image/png" href="icon.png">
+  <link rel="apple-touch-icon" href="icon.png">
+  <link rel="stylesheet" href="motm.css">
+</head>
+<body>
+
+  <!-- ========== VOTING VIEW ========== -->
+  <div id="voting">
+
+    <!-- TIMER (filled by motm.js) -->
+    <div class="timer">
+      <span class="timer-label">Voting ends in</span>
+      <span class="timer-time" id="timer">--:--:--</span>
+    </div>
+
+    <!-- small message (already voted, error...) -->
+    <p class="message hidden" id="message"></p>
+
+    <div class="teams">
+
+      <!-- ===== TEAM 1 ===== -->
+      <section class="team t1">
+        <div class="team-head">
+          <img id="logo-1" alt="">
+          <h2 id="name-1"></h2>
+        </div>
+        <!-- players are added here by motm.js -->
+        <ul class="players" id="list-1"></ul>
+      </section>
+
+      <!-- ===== TEAM 2 ===== -->
+      <section class="team t2">
+        <div class="team-head">
+          <img id="logo-2" alt="">
+          <h2 id="name-2"></h2>
+        </div>
+        <ul class="players" id="list-2"></ul>
+      </section>
+
+    </div>
+  </div>
+
+  <!-- ========== WINNER VIEW (shown by motm.js when the timer ends) ========== -->
+  <div id="winner" class="winner hidden">
+    <p class="winner-title">Man of the match</p>
+    <img class="winner-photo" id="winner-photo" src="avatar.svg" alt="">
+    <h2 class="winner-name" id="winner-name"></h2>
+    <p class="winner-team" id="winner-team"></p>
+    <p class="winner-votes" id="winner-votes"></p>
+  </div>
+
+  <script type="module" src="motm.js"></script>
+</body>
+</html>

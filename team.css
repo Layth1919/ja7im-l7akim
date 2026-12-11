@@ -1,0 +1,480 @@
+/* Team page: identity box, 2 stat boxes, squad, matches.
+   --team / --team-2 come from TEAMS[id].colors in data.js (green if empty) */
+
+#team {
+  --team: #2ee59d;
+  --team-2: #2ee59d;
+}
+
+.team-layout {
+  display: grid;
+  grid-template-columns: minmax(240px, 300px) 1fr;
+  grid-template-rows: auto auto;
+  gap: 16px;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+/* ---------- shared box ---------- */
+.tbox {
+  position: relative;
+  background: #121b17;
+  border: 1px solid #1f2d27;
+  border-radius: 20px;
+  padding: 20px 22px;
+  opacity: 0;
+  transform: translateY(14px);
+  transition:
+    opacity 0.5s ease var(--delay, 0ms),
+    transform 0.5s ease var(--delay, 0ms),
+    border-color 0.3s,
+    box-shadow 0.3s;
+}
+
+.team-layout.in .tbox {
+  opacity: 1;
+  transform: none;
+}
+
+/* glow in the team colour */
+.team-layout.in .tbox:hover {
+  transform: translateY(-3px);
+  transition-delay: 0ms;
+  border-color: var(--team);
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, var(--team) 40%, transparent),
+    0 10px 36px color-mix(in srgb, var(--team) 28%, transparent);
+}
+
+/* ---------- identity (tall box on the left) ---------- */
+.identity {
+  grid-row: 1 / span 2;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 24px;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 50% 0%, color-mix(in srgb, var(--team) 16%, transparent), transparent 65%),
+    #121b17;
+}
+
+.id-top {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  padding-top: 18px;
+  text-align: center;
+}
+
+.identity .badge {
+  --size: 130px;
+  filter: drop-shadow(0 8px 22px rgba(0, 0, 0, 0.45));
+}
+
+.identity:hover .badge {
+  transform: scale(1.06);
+}
+
+.list .team-name {
+  font-size: 30px;
+  font-weight: 800;
+  letter-spacing: 0;
+  text-transform: none;
+  color: #ffffff;
+  margin: 0;
+}
+
+/* the 2 team colours as a small bar */
+.stripes {
+  width: 70px;
+  height: 6px;
+  border-radius: 3px;
+  background: linear-gradient(90deg, var(--team) 50%, var(--team-2) 50%);
+}
+
+.team-form {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  margin-top: 6px;
+}
+
+.president .label,
+.team-form .label {
+  font-size: 11px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #8aa096;
+}
+
+.president {
+  border-top: 1px solid #1f2d27;
+  padding-top: 16px;
+  text-align: center;
+}
+
+.president .label,
+.box-head .sub,
+.tile .k,
+.goal .k,
+.ring .k {
+  font-size: 11px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #8aa096;
+}
+
+.president .who {
+  font-size: 20px;
+  font-weight: 700;
+  margin-top: 6px;
+}
+
+.president .who.na {
+  font-size: 15px;
+  font-weight: 400;
+  color: #5f756b;
+}
+
+/* ---------- stat boxes ---------- */
+.box-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.box-head h3 {
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--team);
+}
+
+.box-head .sub {
+  margin-top: 4px;
+  letter-spacing: 1px;
+  text-transform: none;
+  font-size: 13px;
+}
+
+.rank {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  padding: 6px 14px;
+  border-radius: 20px;
+  background: color-mix(in srgb, var(--team) 14%, #121b17);
+  border: 1px solid color-mix(in srgb, var(--team) 45%, transparent);
+  font-size: 11px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: #9fb3aa;
+}
+
+.rank .num {
+  font-size: 20px;
+  font-weight: 800;
+  color: #ffffff;
+  letter-spacing: 0;
+}
+
+.box-body {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.nums {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+
+.tile {
+  background: #16211c;
+  border: 1px solid #1f2d27;
+  border-radius: 14px;
+  padding: 12px 6px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.tile .v {
+  font-size: 28px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.tile.t1 .v { color: #2ee59d; }
+.tile.t2 .v { color: #ffd166; }
+.tile.t3 .v { color: #ff6b6b; }
+
+.tile .k,
+.goal .k { letter-spacing: 1px; }
+
+/* goals: scored / conceded big, difference small */
+.goals {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  padding: 2px 4px;
+}
+
+.goal {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.goal .v {
+  font-size: 40px;
+  font-weight: 800;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.diff {
+  margin-left: auto;
+  font-size: 13px;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 12px;
+  background: #1f2d27;
+  color: #9fb3aa;
+}
+
+.diff.pos { background: #143a2a; color: #2ee59d; }
+.diff.neg { background: #3a1a1c; color: #ff6b6b; }
+
+/* ---------- win-rate ring ---------- */
+.ring {
+  position: relative;
+  width: 132px;
+  height: 132px;
+  flex-shrink: 0;
+}
+
+.ring svg {
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+}
+
+.ring circle {
+  fill: none;
+  stroke-width: 10;
+}
+
+.ring .track { stroke: #1f2d27; }
+
+.ring .arc {
+  stroke-linecap: round;
+  transition: stroke-dashoffset 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ring .s1 { stop-color: var(--team); }
+.ring .s2 { stop-color: var(--team-2); }
+
+.ring-label {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+}
+
+.ring .pct {
+  font-size: 30px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.ring .unit {
+  font-size: 16px;
+  color: #9fb3aa;
+  margin-left: 1px;
+}
+
+.ring .k { font-size: 10px; letter-spacing: 1px; }
+
+/* ---------- squad button + panel ---------- */
+.squad-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  max-width: 1100px;
+  margin: 16px auto 0;
+  padding: 15px;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--team);
+  background: #121b17;
+  border: 1px solid color-mix(in srgb, var(--team) 55%, transparent);
+  border-radius: 16px;
+  cursor: pointer;
+  transition: background 0.25s, color 0.25s, box-shadow 0.25s;
+}
+
+.squad-btn:hover,
+.squad-btn[aria-expanded="true"] {
+  background: var(--team);
+  color: #0d1411;
+  box-shadow: 0 8px 28px color-mix(in srgb, var(--team) 28%, transparent);
+}
+
+.squad-btn .count {
+  font-size: 12px;
+  padding: 2px 9px;
+  border-radius: 10px;
+  background: color-mix(in srgb, currentColor 16%, transparent);
+}
+
+.squad-btn .chev { transition: transform 0.25s; }
+.squad-btn[aria-expanded="true"] .chev { transform: rotate(180deg); }
+
+.squad {
+  max-width: 1100px;
+  margin: 14px auto 0;
+}
+
+.squad .empty { margin-bottom: 0; }
+
+.soon-squad {
+  font-size: 18px;
+  font-weight: 700;
+  color: #e8f0ec;
+}
+
+.squad-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 12px;
+}
+
+.player-card {
+  color: inherit;
+  text-decoration: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 18px 10px 14px;
+  background: #121b17;
+  border: 1px solid #1f2d27;
+  border-radius: 16px;
+  text-align: center;
+  animation: card-in 0.4s ease both;
+  animation-delay: calc(var(--i) * 40ms);
+  transition: border-color 0.25s, transform 0.25s;
+}
+
+.player-card:hover {
+  border-color: var(--team);
+  transform: translateY(-3px);
+}
+
+.player-card .pic {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  object-fit: cover;
+  background: #1f2d27;
+  border: 2px solid color-mix(in srgb, var(--team) 60%, transparent);
+}
+
+.pname {
+  font-size: 15px;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.ptags {
+  display: flex;
+  gap: 4px;
+  min-height: 18px;
+}
+
+.ptag {
+  font-size: 10px;
+  font-weight: 800;
+  padding: 2px 7px;
+  border-radius: 8px;
+  background: #1f2d27;
+  color: #9fb3aa;
+}
+
+.ptag.c { background: var(--team); color: #0d1411; }
+
+@keyframes card-in {
+  from { opacity: 0; transform: translateY(8px); }
+}
+
+.matches-title,
+#team .row {
+  max-width: 1100px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.list .matches-title { margin-top: 36px; }
+
+/* ---------- tablet / phone: boxes stack ---------- */
+@media (max-width: 900px) {
+  .team-layout { grid-template-columns: 1fr; }
+
+  .identity { grid-row: auto; }
+
+  .id-top { padding-top: 6px; }
+  .identity .badge { --size: 96px; }
+  .list .team-name { font-size: 24px; }
+}
+
+@media (max-width: 560px) {
+  .tbox { padding: 16px; }
+
+  .box-body {
+    flex-direction: column-reverse;
+    align-items: stretch;
+    gap: 16px;
+  }
+
+  .ring { align-self: center; width: 120px; height: 120px; }
+
+  .tiles { gap: 6px; }
+  .tile { padding: 10px 2px; }
+  .tile .v { font-size: 22px; }
+  .tile .k { font-size: 9px; letter-spacing: 0.5px; }
+
+  .goals { gap: 16px; }
+  .goal .v { font-size: 32px; }
+
+  .squad-grid { grid-template-columns: repeat(2, 1fr); gap: 8px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tbox,
+  .player-card,
+  .ring .arc { transition: none; animation: none; }
+  .tbox { opacity: 1; transform: none; }
+}

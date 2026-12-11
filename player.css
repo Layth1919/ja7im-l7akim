@@ -1,0 +1,237 @@
+/* Player page. --team / --team-2 = colours of his team (data.js), green if empty */
+
+#player {
+  --team: #2ee59d;
+  --team-2: #2ee59d;
+}
+
+#player > * {
+  max-width: 900px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* ---------- hero ---------- */
+.p-hero {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  padding: 26px 30px;
+  border-radius: 20px;
+  border: 1px solid #1f2d27;
+  background:
+    radial-gradient(circle at 0% 50%, color-mix(in srgb, var(--team) 18%, transparent), transparent 60%),
+    #121b17;
+  animation: p-in 0.5s ease both;
+}
+
+.p-pic {
+  width: 120px;
+  height: 120px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  object-fit: cover;
+  background: #1f2d27;
+  border: 3px solid var(--team);
+  box-shadow: 0 0 34px color-mix(in srgb, var(--team) 35%, transparent);
+}
+
+.p-info {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  min-width: 0;
+}
+
+.list .p-name {
+  font-size: 34px;
+  font-weight: 800;
+  letter-spacing: 0;
+  text-transform: none;
+  color: #ffffff;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.ptags {
+  display: flex;
+  gap: 6px;
+}
+
+.ptag {
+  font-size: 11px;
+  font-weight: 800;
+  padding: 3px 10px;
+  border-radius: 10px;
+  background: #1f2d27;
+  color: #9fb3aa;
+}
+
+.ptag.c {
+  background: var(--team);
+  color: #0d1411;
+}
+
+.p-team {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 14px 6px 8px;
+  border-radius: 20px;
+  border: 1px solid #243630;
+  color: #e8f0ec;
+  text-decoration: none;
+  font-weight: 700;
+  transition: border-color 0.25s;
+}
+
+.p-team:hover {
+  border-color: var(--team);
+}
+
+.p-team .badge {
+  --size: 28px;
+}
+
+/* ---------- tiles ---------- */
+.p-tiles {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 10px;
+  margin-top: 14px;
+  margin-bottom: 30px;
+  animation: p-in 0.5s ease 0.12s both;
+}
+
+.p-tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 14px 6px;
+  background: #121b17;
+  border: 1px solid #1f2d27;
+  border-radius: 16px;
+  transition: border-color 0.25s, box-shadow 0.25s;
+}
+
+.p-tile:hover {
+  border-color: var(--team);
+  box-shadow: 0 8px 26px color-mix(in srgb, var(--team) 22%, transparent);
+}
+
+.p-tile .v {
+  font-size: 30px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.p-tile .k {
+  font-size: 11px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: #8aa096;
+}
+
+.p-tile.w .v { color: #2ee59d; }
+.p-tile.d .v { color: #ffd166; }
+.p-tile.l .v { color: #ff6b6b; }
+.p-tile.motm .v { color: #ffd166; }
+
+/* ---------- matches ---------- */
+.p-matches {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  animation: p-in 0.5s ease 0.24s both;
+}
+
+.p-match {
+  display: grid;
+  grid-template-columns: 170px 1fr auto 60px 22px;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 18px;
+  background: #121b17;
+  border: 1px solid #1f2d27;
+  border-radius: 14px;
+  color: #e8f0ec;
+  text-decoration: none;
+  transition: border-color 0.25s, background 0.25s;
+}
+
+.p-match:hover {
+  border-color: var(--team);
+  background: #15211b;
+}
+
+.p-date {
+  font-size: 13px;
+  color: #8aa096;
+}
+
+.p-opp {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  font-weight: 700;
+}
+
+.p-opp .badge {
+  --size: 30px;
+}
+
+.p-star {
+  font-size: 12px;
+  font-weight: 800;
+  color: #ffd166;
+}
+
+.p-score {
+  font-size: 18px;
+  font-weight: 800;
+  text-align: right;
+  direction: ltr;
+}
+
+@keyframes p-in {
+  from { opacity: 0; transform: translateY(12px); }
+}
+
+/* ---------- phone ---------- */
+@media (max-width: 600px) {
+  .p-hero {
+    flex-direction: column;
+    text-align: center;
+    padding: 22px 16px;
+    gap: 16px;
+  }
+
+  .p-info { align-items: center; }
+  .list .p-name { font-size: 26px; }
+  .p-pic { width: 96px; height: 96px; }
+
+  .p-tiles { gap: 5px; }
+  .p-tile { padding: 10px 2px; }
+  .p-tile .v { font-size: 22px; }
+  .p-tile .k { font-size: 9px; letter-spacing: 0.5px; }
+
+  .p-match {
+    grid-template-columns: 1fr auto 22px;
+    grid-template-areas: "date star res" "opp score res";
+    row-gap: 6px;
+    padding: 12px 14px;
+  }
+
+  .p-date { grid-area: date; }
+  .p-opp { grid-area: opp; }
+  .p-star { grid-area: star; text-align: right; }
+  .p-score { grid-area: score; }
+  .p-match .fd { grid-area: res; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .p-hero, .p-tiles, .p-matches { animation: none; }
+}

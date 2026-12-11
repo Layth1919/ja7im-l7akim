@@ -1,0 +1,162 @@
+/* Fixtures page: header, nav and match card come from style.css */
+
+/* active link in the nav */
+nav a.active {
+  background: #2ee59d;
+  color: #0d1411;
+}
+
+/* ---------- List area (scrolls inside the screen) ---------- */
+.list {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 20px 40px;
+  scrollbar-color: #243630 transparent;
+}
+
+.list h2 {
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: #2ee59d;
+  margin-bottom: 14px;
+}
+
+.list h2.results-title {
+  margin-top: 36px;
+}
+
+/* ---------- One big line = one match ---------- */
+.row {
+  display: grid;
+  grid-template-columns: 1fr minmax(320px, 520px) 1fr;
+  align-items: center;
+  gap: 30px;
+  background: #121b17;
+  border: 1px solid #1f2d27;
+  border-radius: 20px;
+  padding: 20px 40px;
+  margin-bottom: 16px;
+  transition: border-color 0.3s, background 0.3s;
+}
+
+.row:hover {
+  background: #15211b;
+  border-color: #2ee59d;
+}
+
+/* left: matchday number */
+.info .label {
+  font-size: 13px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #8aa096;
+}
+
+.info .round {
+  font-size: 44px;
+  font-weight: 800;
+  color: #243630;
+  transition: color 0.3s;
+}
+
+.row:hover .round {
+  color: #2ee59d;
+}
+
+/* right: BIG date */
+.when {
+  text-align: right;
+}
+
+.day {
+  font-size: 76px;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.month {
+  font-size: 26px;
+  font-weight: 700;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  margin-top: 4px;
+}
+
+.weekday {
+  font-size: 14px;
+  color: #8aa096;
+  margin-top: 8px;
+}
+
+/* upcoming = green date, played = white / grey date */
+.upcoming .day,
+.upcoming .month {
+  color: #2ee59d;
+}
+
+.played .day {
+  color: #ffffff;
+}
+
+.played .month {
+  color: #9fb3aa;
+}
+
+/* ---------- Middle card (same card as the home page) ---------- */
+.row .card {
+  flex: none;
+  margin: 0;
+  gap: 14px;
+  padding: 18px 22px;
+}
+
+.row .team p {
+  font-size: 15px;
+  margin-top: 8px;
+}
+
+.row .badge {
+  --size: 64px;
+}
+
+/* ---------- Mobile ---------- */
+@media (max-width: 900px) {
+  .list {
+    padding: 12px;
+  }
+
+  .row {
+    grid-template-columns: 1fr;
+    gap: 14px;
+    padding: 16px;
+  }
+
+  .info {
+    display: none;
+  }
+
+  /* date goes on top of the card */
+  .when {
+    order: -1;
+    text-align: left;
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+  }
+
+  .day {
+    font-size: 40px;
+  }
+
+  .month {
+    font-size: 18px;
+    margin-top: 0;
+  }
+
+  .weekday {
+    margin-top: 0;
+  }
+}

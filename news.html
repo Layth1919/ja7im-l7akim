@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>News | جحيم الحكيم</title>
+  <link rel="icon" type="image/png" href="icon.png">
+  <link rel="apple-touch-icon" href="icon.png">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="news.css">
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <h1>جحيم الحكيم</h1>
+  </header>
+
+  <!-- NAV -->
+  <nav class="main-nav">
+    <button class="menu-btn" type="button" aria-label="Menu" aria-expanded="false"><span class="menu-label"></span><span class="menu-icon">&#9776;</span></button>
+    <a href="index.html">Home</a>
+    <a href="fixtures.html">Fixtures</a>
+    <a href="standings.html">Standings</a>
+    <a href="teams.html">Teams</a>
+    <a href="news.html" class="active">News</a>
+  </nav>
+
+  <!-- LIST OF NEWS (scrolls inside the screen) -->
+  <section class="list">
+
+    <div class="list-head">
+      <h2>Latest news</h2>
+    </div>
+
+    <!-- loading / empty / error message (filled by news.js) -->
+    <p class="status" id="status">Loading...</p>
+
+    <!-- the cards are added here by news.js -->
+    <div class="news-list" id="news-list"></div>
+
+  </section>
+
+  <script type="module" src="news.js"></script>
+  <script src="menu.js" defer></script>
+</body>
+</html>

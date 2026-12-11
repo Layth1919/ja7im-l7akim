@@ -1,0 +1,93 @@
+/* Article page: header, nav and buttons come from style.css */
+
+/* ---------- Scroll area ---------- */
+.page {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 20px 40px 40px;
+  scrollbar-color: #243630 transparent;
+}
+
+/* centered column */
+.article {
+  max-width: 860px;
+  margin: 0 auto;
+}
+
+.back {
+  display: inline-block;
+  margin-bottom: 16px;
+}
+
+/* loading / not found / error message */
+.status {
+  text-align: center;
+  font-size: 15px;
+  color: #8aa096;
+  padding: 40px 0;
+}
+
+/* ---------- The news ---------- */
+.cover {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 46vh;
+  object-fit: cover;
+  border-radius: 20px;
+  border: 1px solid #243630;
+  background: #1f2d27;
+}
+
+.article-title {
+  font-size: 34px;
+  font-weight: 800;
+  line-height: 1.25;
+  color: #ffffff;
+  margin: 22px 0 0;
+  overflow-wrap: anywhere;
+}
+
+.article-date {
+  font-size: 14px;
+  color: #8aa096;
+  margin-top: 10px;
+}
+
+/* the description: keeps the line breaks written by the visitor */
+.article-text {
+  font-size: 18px;
+  line-height: 1.7;
+  color: #cfe0d7;
+  margin-top: 20px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* ---------- Mobile ---------- */
+@media (max-width: 900px) {
+  .page {
+    padding: 12px 12px 30px;
+  }
+
+  /* style.css hides .btn on mobile, show it again here */
+  .back {
+    display: inline-block;
+  }
+
+  .cover {
+    max-height: 32vh;
+    border-radius: 14px;
+  }
+
+  .article-title {
+    font-size: 22px;
+    margin-top: 16px;
+  }
+
+  .article-text {
+    font-size: 16px;
+    margin-top: 14px;
+  }
+}

@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Standings | جحيم الحكيم</title>
+  <link rel="icon" type="image/png" href="icon.png">
+  <link rel="apple-touch-icon" href="icon.png">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="fixtures.css">
+  <link rel="stylesheet" href="pages.css">
+</head>
+<body>
+
+  <header>
+    <h1>جحيم الحكيم</h1>
+  </header>
+
+  <nav class="main-nav">
+    <button class="menu-btn" type="button" aria-label="Menu" aria-expanded="false"><span class="menu-label"></span><span class="menu-icon">&#9776;</span></button>
+    <a href="index.html">Home</a>
+    <a href="fixtures.html">Fixtures</a>
+    <a href="standings.html" class="active">Standings</a>
+    <a href="teams.html">Teams</a>
+    <a href="news.html">News</a>
+  </nav>
+
+  <section class="list">
+    <h2>Standings</h2>
+    <table class="standings">
+      <thead><tr><th>#</th><th class="club">Team</th><th>P</th><th>W</th><th>D</th><th>L</th><th>+/-</th><th>Pts</th><th class="form-col">Form</th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+    <p class="hint">Championship matches only. Friendlies do not count.</p>
+  </section>
+
+  <script type="module" src="standings.js"></script>
+  <script src="menu.js" defer></script>
+</body>
+</html>

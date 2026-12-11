@@ -1,0 +1,203 @@
+/* Lineups page (loaded inside the iframe, so it has its own base) */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  background: transparent;
+  color: #e8f0ec;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px 24px 20px;
+  overflow-y: auto; /* scrolls inside the iframe if the screen is tiny */
+  scrollbar-color: #243630 transparent;
+}
+
+/* ---------- Team names ---------- */
+.teams {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.team-label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.team-label img {
+  height: 34px;
+  width: auto;
+}
+
+.team-label.t1 span {
+  color: #2ee59d;
+}
+
+.team-label.t2 span {
+  color: #ffd166;
+}
+
+/* ---------- Pitch ---------- */
+.pitch {
+  position: relative;
+  flex: 1;
+  min-height: 320px;
+  border-radius: 16px;
+  border: 2px solid rgba(255, 255, 255, 0.35);
+  background:
+    repeating-linear-gradient(
+      90deg,
+      #1c5a3b 0,
+      #1c5a3b 10%,
+      #1f6642 10%,
+      #1f6642 20%
+    );
+  overflow: hidden;
+}
+
+/* white lines */
+.line {
+  position: absolute;
+  border: 2px solid rgba(255, 255, 255, 0.35);
+}
+
+.line.half {
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  border-width: 0 0 0 2px;
+}
+
+.line.circle {
+  top: 50%;
+  left: 50%;
+  width: 18vh;
+  height: 18vh;
+  min-width: 70px;
+  min-height: 70px;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+}
+
+.line.box {
+  top: 22%;
+  bottom: 22%;
+  width: 14%;
+}
+
+.line.small {
+  top: 38%;
+  bottom: 38%;
+  width: 5%;
+}
+
+.line.left {
+  left: 0;
+  border-left: 0;
+}
+
+.line.right {
+  right: 0;
+  border-right: 0;
+}
+
+/* ---------- Players ---------- */
+.player {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  z-index: 1;
+}
+
+/* x position: team 1 on the left, team 2 mirrored on the right */
+.t1.gk  { left: 7%; }
+.t1.def { left: 21%; }
+.t1.mid { left: 35%; }
+.t1.att { left: 45%; }
+
+.t2.gk  { left: 93%; }
+.t2.def { left: 79%; }
+.t2.mid { left: 65%; }
+.t2.att { left: 55%; }
+
+/* y position: top / middle / bottom */
+.y1 { top: 20%; }
+.y2 { top: 50%; }
+.y3 { top: 80%; }
+
+/* facebook-like default avatar */
+.avatar {
+  width: clamp(38px, 9vh, 64px);
+  height: clamp(38px, 9vh, 64px);
+  border-radius: 50%;
+  border: 3px solid #2ee59d;
+  background-color: #2b3a33;
+  background-size: cover;
+  background-position: center;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='38' r='17' fill='%238aa096'/%3E%3Cpath d='M16 100C16 72 33 62 50 62C67 62 84 72 84 100Z' fill='%238aa096'/%3E%3C/svg%3E");
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.4);
+  transition: transform 0.25s;
+}
+
+.player:hover .avatar {
+  transform: scale(1.1);
+}
+
+.t2 .avatar {
+  border-color: #ffd166;
+}
+
+/* player name */
+.player span {
+  font-size: 13px;
+  font-weight: 600;
+  color: #ffffff;
+  background: rgba(13, 20, 17, 0.75);
+  padding: 2px 10px;
+  border-radius: 10px;
+  white-space: nowrap;
+}
+
+/* ---------- Mobile ---------- */
+@media (max-width: 900px) {
+  body {
+    padding: 10px 8px 12px;
+  }
+
+  .team-label {
+    font-size: 14px;
+  }
+
+  .team-label img {
+    height: 26px;
+  }
+
+  .pitch {
+    min-height: 300px;
+  }
+
+  .player span {
+    font-size: 10px;
+    padding: 2px 6px;
+  }
+
+  .avatar {
+    border-width: 2px;
+  }
+}

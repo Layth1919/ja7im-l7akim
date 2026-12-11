@@ -1,0 +1,40 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // when the voting of a match closes
+    function endTime(matchId) {
+      return get(/databases/$(database)/documents/matches/$(matchId)).data.endTime;
+    }
+
+    match /matches/{matchId} {
+
+      // everybody can read the match (to get endTime), nobody can change it from the site
+      // (you create / edit matches from the Firebase console)
+      allow read: if true;
+      allow write: if false;
+
+      match /votes/{userId} {
+
+        // VOTE: only for yourself, only before endTime, only one time per match
+        // (the document id is your user id, and updates are forbidden)
+        allow create: if request.auth != null
+                      && request.auth.uid == userId
+                      && request.time < endTime(matchId)
+                      && request.resource.data.keys().hasOnly(['player', 'createdAt'])
+                      && request.resource.data.player is int
+                      && request.resource.data.createdAt == request.time;
+
+        // READ ONE VOTE: before endTime you can only read your own vote
+        allow get: if request.auth != null
+                   && (request.auth.uid == userId || request.time >= endTime(matchId));
+
+        // COUNT ALL THE VOTES: only after endTime
+        allow list: if request.time >= endTime(matchId);
+
+        allow update, delete: if false;
+      }
+    }
+  }
+}

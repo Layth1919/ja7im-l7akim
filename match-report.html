@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Match report | جحيم الحكيم</title>
+  <link rel="icon" type="image/png" href="icon.png">
+  <link rel="apple-touch-icon" href="icon.png">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="match-report.css">
+  <link rel="stylesheet" href="pages.css">
+</head>
+<body>
+
+  <!-- HEADER = MATCH CARD (filled by match-report.js from the match json) -->
+  <header class="report">
+
+    <a href="fixtures.html" class="btn-back">&larr; Retour</a>
+
+    <div class="scoreboard">
+      <span class="tag" id="status"></span>
+
+      <div class="sb-row">
+        <div class="sb-team">
+          <img id="logo-1" alt="">
+          <p id="name-1"></p>
+        </div>
+
+        <div class="sb-score" id="score"></div>
+
+        <div class="sb-team">
+          <img id="logo-2" alt="">
+          <p id="name-2"></p>
+        </div>
+      </div>
+
+      <p class="sb-info" id="info"></p>
+    </div>
+
+  </header>
+
+  <!-- NAV (the links get their address from match-report.js) -->
+  <nav>
+    <a data-page="lineups.html" target="reportFrame" class="active">Lineups</a>
+    <a data-page="motm.html" target="reportFrame">Man of the match</a>
+    <a data-page="h2h.html" target="reportFrame">Head to head</a>
+  </nav>
+
+  <!-- CONTENT LOADED IN THE FRAME -->
+  <section class="frame">
+    <iframe id="report-frame" name="reportFrame" title="Match report content"></iframe>
+  </section>
+
+  <script type="module" src="match-report.js"></script>
+</body>
+</html>

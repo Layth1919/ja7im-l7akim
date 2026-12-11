@@ -1,0 +1,270 @@
+/* Man of the match page (loaded inside the iframe, so it has its own base) */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  background: transparent;
+  color: #e8f0ec;
+  padding: 20px 24px;
+  overflow-y: auto; /* scrolls inside the iframe */
+  scrollbar-color: #243630 transparent;
+}
+
+/* used by JS later to switch between voting and winner */
+.hidden {
+  display: none !important;
+}
+
+/* ---------- Timer ---------- */
+.timer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  margin-bottom: 20px;
+}
+
+.timer-label {
+  font-size: 13px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: #8aa096;
+}
+
+.timer-time {
+  font-size: 40px;
+  font-weight: 800;
+  letter-spacing: 3px;
+  color: #2ee59d;
+}
+
+/* ---------- Small message (already voted, errors...) ---------- */
+.message {
+  text-align: center;
+  font-size: 14px;
+  color: #ffd166;
+  margin-bottom: 16px;
+}
+
+/* ---------- Two team lists ---------- */
+.teams {
+  display: flex;
+  gap: 20px;
+  align-items: flex-start;
+}
+
+.team {
+  flex: 1;
+  min-width: 0;
+  background: #121b17;
+  border: 1px solid #1f2d27;
+  border-radius: 16px;
+  padding: 18px;
+}
+
+.team-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 14px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid #1f2d27;
+}
+
+.team-head img {
+  height: 44px;
+  width: auto;
+}
+
+.team-head h2 {
+  font-size: 22px;
+  font-weight: 800; /* bold team name */
+}
+
+.t1 .team-head h2 {
+  color: #2ee59d;
+}
+
+.t2 .team-head h2 {
+  color: #ffd166;
+}
+
+/* ---------- Players ---------- */
+.players {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.player {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  background: #16211c;
+  border: 1px solid #243630;
+  border-radius: 12px;
+  padding: 8px 14px;
+  transition: border-color 0.3s, transform 0.3s;
+}
+
+.player:hover {
+  transform: translateX(3px);
+  border-color: #2ee59d;
+}
+
+.t2 .player:hover {
+  border-color: #ffd166;
+}
+
+.avatar {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid #2ee59d;
+  flex-shrink: 0;
+}
+
+.t2 .avatar {
+  border-color: #ffd166;
+}
+
+.name {
+  flex: 1;
+  font-size: 16px;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ---------- Vote button ---------- */
+.vote-btn {
+  font-family: inherit;
+  font-size: 14px;
+  color: #2ee59d;
+  background: transparent;
+  padding: 7px 22px;
+  border: 1px solid #2ee59d;
+  border-radius: 20px;
+  cursor: pointer;
+  transition: background 0.25s, color 0.25s;
+}
+
+.vote-btn:hover {
+  background: #2ee59d;
+  color: #0d1411;
+}
+
+.t2 .vote-btn {
+  color: #ffd166;
+  border-color: #ffd166;
+}
+
+.t2 .vote-btn:hover {
+  background: #ffd166;
+  color: #0d1411;
+}
+
+/* state after voting (JS will add these classes later) */
+.vote-btn.voted {
+  background: #2ee59d;
+  color: #0d1411;
+  cursor: default;
+}
+
+.t2 .vote-btn.voted {
+  background: #ffd166;
+  color: #0d1411;
+}
+
+.vote-btn:disabled:not(.voted) {
+  opacity: 0.35;
+  cursor: not-allowed;
+  background: transparent;
+}
+
+/* ---------- Winner view ---------- */
+.winner {
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 12px;
+}
+
+.winner-title {
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 6px;
+  text-transform: uppercase;
+  color: #ffd166;
+}
+
+.winner-photo {
+  width: 200px;
+  height: 200px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 5px solid #ffd166;
+  box-shadow: 0 0 40px rgba(255, 209, 102, 0.3);
+}
+
+.winner-name {
+  font-size: 44px;
+  font-weight: 800;
+  color: #ffffff;
+}
+
+.winner-team {
+  font-size: 20px;
+  font-weight: 700;
+  color: #2ee59d;
+}
+
+.winner-votes {
+  font-size: 15px;
+  color: #8aa096;
+}
+
+/* ---------- Mobile ---------- */
+@media (max-width: 900px) {
+  body {
+    padding: 12px;
+  }
+
+  .timer-time {
+    font-size: 30px;
+  }
+
+  .teams {
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .team {
+    width: 100%;
+    padding: 12px;
+  }
+
+  .winner-photo {
+    width: 140px;
+    height: 140px;
+  }
+
+  .winner-name {
+    font-size: 30px;
+  }
+}

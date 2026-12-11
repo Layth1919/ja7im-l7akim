@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- tells Google not to list this page -->
+  <meta name="robots" content="noindex, nofollow">
+  <title>Add news | جحيم الحكيم</title>
+  <link rel="icon" type="image/png" href="icon.png">
+  <link rel="apple-touch-icon" href="icon.png">
+  <link rel="stylesheet" href="add-news.css">
+</head>
+<body>
+
+  <main class="wrap">
+
+    <h1>Add news</h1>
+    <p class="hint">Write the title and the description, choose a picture and press Submit.</p>
+
+    <form id="form">
+
+      <label>
+        Title
+        <input type="text" id="title" maxlength="120" required dir="auto">
+      </label>
+
+      <label>
+        Description
+        <textarea id="description" maxlength="5000" required dir="auto"></textarea>
+      </label>
+
+      <label>
+        Picture
+        <input type="file" id="image" accept="image/*" required>
+      </label>
+
+      <img class="preview" id="preview" alt="" hidden>
+
+      <p class="message" id="message"></p>
+
+      <button type="submit" class="btn-submit" id="submit">Submit</button>
+
+    </form>
+
+  </main>
+
+  <script type="module" src="add-news.js"></script>
+</body>
+</html>

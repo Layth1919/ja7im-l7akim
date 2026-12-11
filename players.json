@@ -1,0 +1,22 @@
+[
+  { "id": 1,  "name": "Chamo (GK)", "photo": "avatar.svg" },
+  { "id": 2,  "name": "nour", "photo": "avatar.svg" },
+  { "id": 3,  "name": "sabri", "photo": "avatar.svg" },
+  { "id": 4,  "name": "Loren", "photo": "avatar.svg" },
+  { "id": 5,  "name": "so9rat",  "photo": "avatar.svg" },
+  { "id": 6,  "name": "ghaith", "photo": "avatar.svg" },
+  { "id": 7,  "name": "gader",  "photo": "avatar.svg" },
+  { "id": 8,  "name": "Layth (c)", "photo": "avatar.svg" },
+  { "id": 9,  "name": "Yassin (GK)", "photo": "avatar.svg" },
+  { "id": 10, "name": "Ysf Hamza", "photo": "avatar.svg" },
+  { "id": 11, "name": "Garwechi (c)", "photo": "avatar.svg" },
+  { "id": 12, "name": "sami", "photo": "avatar.svg" },
+  { "id": 13, "name": "sal3oufa", "photo": "avatar.svg" },
+  { "id": 14, "name": "Mouayed", "photo": "avatar.svg" },
+  { "id": 15, "name": "Hrabi", "photo": "avatar.svg" },
+  { "id": 16, "name": "Khalil", "photo": "avatar.svg" },
+  { "id": 17, "name": "Poufs", "photo": "avatar.svg" },
+  { "id": 18, "name": "Falta", "photo": "avatar.svg" },
+  { "id": 19, "name": "Kammoun", "photo": "avatar.svg" },
+  { "id": 20, "name": "Banana", "photo": "avatar.svg" }
+]

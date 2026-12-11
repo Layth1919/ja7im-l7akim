@@ -1,0 +1,467 @@
+/* ---------- Base ---------- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+  overflow: hidden;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  background: #0d1411;
+  color: #e8f0ec;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ---------- Header with stadium image ---------- */
+header {
+  height: 22vh;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #0d1411;
+  overflow: hidden;
+}
+
+/* stadium image with low opacity */
+header::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: url("https://assets.goal.com/images/v3/blt4a73783848a321c6/d4e530341d22680854e38d7014827d1c0b4d5092.jpg?auto=webp&format=pjpg&width=3840&quality=60");
+  background-size: cover;
+  background-position: center;
+  opacity: 0.4;
+}
+
+/* fade the image into the page background */
+header::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(transparent 40%, #0d1411);
+}
+
+header h1 {
+  position: relative;
+  z-index: 1;
+  font-size: 6vh;
+  font-weight: 800;
+  color: #ffffff;
+  transition: color 0.3s;
+}
+
+header h1:hover {
+  color: #2ee59d;
+}
+
+/* ---------- Nav ---------- */
+nav {
+  display: flex;
+  justify-content: center;
+  gap: 60px;
+  padding: 1.6vh;
+  background: #121b17;
+  border-top: 1px solid #1f2d27;
+  border-bottom: 1px solid #1f2d27;
+}
+
+nav a {
+  color: #9fb3aa;
+  text-decoration: none;
+  font-size: 16px;
+  padding: 6px 18px;
+  border-radius: 20px;
+  transition: color 0.25s, background 0.25s, transform 0.25s;
+}
+
+nav a:hover {
+  color: #0d1411;
+  background: #2ee59d;
+  transform: translateY(-2px);
+}
+
+nav a.active {
+  background: #2ee59d;
+  color: #0d1411;
+}
+/* ---------- Main layout (fills the rest of the screen) ---------- */
+main {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  gap: 20px;
+  width: 100%;
+  padding: 20px;
+}
+
+h2 {
+  font-size: 18px;
+  font-weight: 600;
+  margin-bottom: 10px;
+  color: #ffffff;
+}
+
+.news {
+  flex: 3;
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+aside {
+  flex: 1;
+  min-width: 320px;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ---------- News (empty for now) ---------- */
+.news-empty {
+  flex: 1;
+  min-height: 160px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  color: #8aa096;
+  border-radius: 16px;
+  border: 1px solid #243630;
+  background: radial-gradient(circle at 50% 0%, #1f3329, #121b17 70%);
+}
+
+.soon {
+  font-size: 26px;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+/* ---------- Match cards ---------- */
+.card {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  text-align: center;
+  background: #16211c;
+  border: 1px solid #243630;
+  border-radius: 16px;
+  padding: 16px 22px;
+  margin-bottom: 14px;
+  transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  border-color: #2ee59d;
+  box-shadow: 0 8px 24px rgba(46, 229, 157, 0.15);
+}
+
+aside .card:last-child {
+  margin-bottom: 0;
+}
+
+/* small status label */
+.tag {
+  font-size: 12px;
+  font-weight: 700;
+  padding: 4px 12px;
+  border-radius: 12px;
+  background: #2a2f1c;
+  color: #ffd166;
+}
+
+.tag.win {
+  background: #143a2a;
+  color: #2ee59d;
+}
+
+.card .date {
+  font-size: 14px;
+  color: #8aa096;
+}
+
+/* teams row */
+.match {
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  width: 100%;
+}
+
+.team p {
+  font-size: 14px;
+  margin-top: 6px;
+}
+
+.badge {
+  --size: 72px;
+  height: var(--size);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.3s;
+}
+
+.badge img {
+  height: 100%;
+  max-width: var(--size);
+  object-fit: contain;
+}
+
+.badge .letter {
+  width: var(--size);
+  height: var(--size);
+  border-radius: 50%;
+  border: 2px solid #2ee59d;
+  background: #1f3329;
+  color: #2ee59d;
+  font-size: calc(var(--size) * 0.45);
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.card:hover .badge {
+  transform: scale(1.08);
+}
+
+.middle {
+  font-size: 18px;
+  font-weight: 700;
+  color: #8aa096;
+}
+
+.middle.score {
+  font-size: 34px;
+  color: #ffffff;
+}
+
+.card .place {
+  font-size: 14px;
+  color: #9fb3aa;
+}
+
+/* button */
+.btn {
+  color: #2ee59d;
+  text-decoration: none;
+  font-size: 14px;
+  padding: 7px 20px;
+  border: 1px solid #2ee59d;
+  border-radius: 20px;
+  transition: background 0.25s, color 0.25s;
+}
+
+.btn:hover {
+  background: #2ee59d;
+  color: #0d1411;
+}
+
+/* ---------- Home: side column ---------- */
+body.home main {
+  overflow-y: auto;
+}
+
+aside {
+  gap: 14px;
+}
+
+aside section {
+  flex: 1 0 auto;
+  display: flex;
+  flex-direction: column;
+}
+
+aside .card {
+  margin: 0;
+  gap: 8px;
+}
+
+.team {
+  flex: 1;
+  min-width: 0;
+}
+
+.team .badge {
+  justify-content: center;
+}
+
+.note {
+  font-size: 13px;
+  color: #ffd166;
+}
+
+/* ---------- Mobile ---------- */
+@media (max-width: 900px) {
+  header {
+    height: 14vh;
+    flex-shrink: 0;
+  }
+
+  header h1 {
+    font-size: 28px;
+  }
+
+  nav {
+    gap: 2px;
+    padding: 8px 4px;
+    flex-shrink: 0;
+  }
+
+  nav a {
+    padding: 6px 9px;
+    font-size: 13px;
+  }
+
+  /* home page scrolls on phones, so nothing is hidden */
+  html:has(body.home),
+  body.home {
+    height: auto;
+    min-height: 100%;
+    overflow: visible;
+  }
+
+  body.home main {
+    flex: none;
+    flex-direction: column;
+    overflow: visible;
+    padding: 12px;
+    gap: 14px;
+  }
+
+  .news {
+    flex: none;
+  }
+
+  aside {
+    flex: none;
+    min-width: 0;
+  }
+
+  .badge {
+    --size: 56px;
+  }
+}
+
+/* ---------- Hamburger menu (phones only) ---------- */
+.menu-btn {
+  display: none;
+}
+
+@media (max-width: 900px) {
+  nav.main-nav {
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px;
+    padding: 8px 14px;
+  }
+
+  .menu-btn {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    background: none;
+    border: none;
+    color: #e8f0ec;
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 700;
+    padding: 6px 4px;
+    cursor: pointer;
+  }
+
+  .menu-icon {
+    font-size: 24px;
+    color: #2ee59d;
+    line-height: 1;
+  }
+
+  nav.main-nav a {
+    display: none;
+    width: 100%;
+    text-align: center;
+    padding: 12px;
+    font-size: 15px;
+  }
+
+  nav.main-nav.open a {
+    display: block;
+  }
+
+  nav.main-nav a:hover {
+    transform: none;
+  }
+}
+
+/* ---------- Form dots (W / D / L), used on several pages ---------- */
+.form {
+  display: inline-flex;
+  gap: 4px;
+  direction: ltr;
+}
+
+.fd {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 10px;
+  font-weight: 800;
+  color: #0d1411;
+  cursor: default;
+}
+
+.fd.w { background: #2ee59d; }
+.fd.d { background: #8aa096; }
+.fd.l { background: #ff6b6b; }
+
+.form-none { color: #5f756b; }
+
+/* ---------- Countdown (home, next match) ---------- */
+.countdown {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.countdown .k {
+  font-size: 11px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #8aa096;
+}
+
+.countdown .t {
+  font-size: 22px;
+  font-weight: 800;
+  color: #2ee59d;
+  font-variant-numeric: tabular-nums;
+}

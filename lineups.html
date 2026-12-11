@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lineups | جحيم الحكيم</title>
+  <link rel="icon" type="image/png" href="icon.png">
+  <link rel="apple-touch-icon" href="icon.png">
+  <link rel="stylesheet" href="lineups.css">
+</head>
+<body>
+
+  <!-- TEAM NAMES (filled by lineups.js) -->
+  <div class="teams">
+    <div class="team-label t1">
+      <img id="logo-1" alt="">
+      <span id="name-1"></span>
+    </div>
+    <div class="team-label t2">
+      <span id="name-2"></span>
+      <img id="logo-2" alt="">
+    </div>
+  </div>
+
+  <!-- PITCH (horizontal): the players are added by lineups.js -->
+  <div class="pitch" id="pitch">
+
+    <!-- pitch lines -->
+    <div class="line half"></div>
+    <div class="line circle"></div>
+    <div class="line box left"></div>
+    <div class="line box right"></div>
+    <div class="line small left"></div>
+    <div class="line small right"></div>
+
+  </div>
+
+  <script type="module" src="lineups.js"></script>
+</body>
+</html>
