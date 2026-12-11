@@ -1,0 +1,262 @@
+/* Add match page: independent page, it has its own base */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  background: #0d1411;
+  color: #e8f0ec;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  padding: 30px 16px;
+}
+
+.wrap {
+  width: 100%;
+  max-width: 640px;
+}
+
+h1 {
+  font-size: 28px;
+  font-weight: 800;
+  margin-bottom: 6px;
+}
+
+.hint {
+  font-size: 14px;
+  color: #8aa096;
+  margin-bottom: 22px;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+/* ---------- Form ---------- */
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  background: #121b17;
+  border: 1px solid #1f2d27;
+  border-radius: 20px;
+  padding: 24px;
+}
+
+label {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #9fb3aa;
+}
+
+select,
+input[type="text"],
+input[type="date"],
+input[type="time"],
+input[type="number"],
+input[type="password"] {
+  font-family: inherit;
+  font-size: 16px;
+  color: #e8f0ec;
+  background: #16211c;
+  border: 1px solid #243630;
+  border-radius: 12px;
+  padding: 12px 14px;
+  outline: none;
+  width: 100%;
+  color-scheme: dark;
+  transition: border-color 0.25s;
+}
+
+select:focus,
+input:focus {
+  border-color: #2ee59d;
+}
+
+/* home VS away */
+.teams {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: end;
+  gap: 12px;
+}
+
+.vs {
+  font-size: 14px;
+  font-weight: 800;
+  color: #2ee59d;
+  padding-bottom: 14px;
+}
+
+.two {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.score {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* ---------- Message + buttons ---------- */
+.message {
+  min-height: 20px;
+  font-size: 14px;
+  text-align: center;
+  color: #8aa096;
+}
+
+.message.error {
+  color: #ff8a8a;
+}
+
+.btn-submit,
+.btn-copy {
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 700;
+  color: #0d1411;
+  background: #2ee59d;
+  border: 0;
+  border-radius: 24px;
+  padding: 13px;
+  cursor: pointer;
+  transition: opacity 0.25s, transform 0.25s;
+}
+
+.btn-submit:hover,
+.btn-copy:hover {
+  transform: translateY(-2px);
+}
+
+/* ---------- Result ---------- */
+.result {
+  margin-top: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  background: #121b17;
+  border: 1px solid #2ee59d;
+  border-radius: 20px;
+  padding: 20px;
+}
+
+.summary {
+  font-size: 15px;
+  font-weight: 700;
+}
+
+pre {
+  font-family: Consolas, Menlo, monospace;
+  font-size: 13px;
+  color: #2ee59d;
+  background: #0d1411;
+  border: 1px solid #243630;
+  border-radius: 12px;
+  padding: 14px;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.steps {
+  font-size: 13px;
+  line-height: 1.7;
+  color: #8aa096;
+}
+
+.steps b {
+  color: #e8f0ec;
+}
+
+/* ---------- Mobile ---------- */
+@media (max-width: 600px) {
+  body {
+    padding: 16px 10px;
+  }
+
+  h1 {
+    font-size: 24px;
+  }
+
+  form {
+    padding: 16px;
+  }
+
+  .teams {
+    grid-template-columns: 1fr;
+  }
+
+  .vs {
+    text-align: center;
+    padding: 0;
+  }
+}
+
+/* ---------- GitHub settings ---------- */
+.github {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  background: #16211c;
+  border: 1px solid #243630;
+  border-radius: 14px;
+  padding: 14px 16px;
+}
+
+.github[open] {
+  gap: 14px;
+}
+
+.github summary {
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 700;
+  color: #2ee59d;
+  margin-bottom: 0;
+}
+
+.github[open] summary {
+  margin-bottom: 14px;
+}
+
+.github label {
+  margin-bottom: 14px;
+}
+
+.github .two {
+  margin-bottom: 14px;
+}
+
+.github .two label {
+  margin-bottom: 0;
+}
+
+.btn-link {
+  font-family: inherit;
+  font-size: 13px;
+  color: #8aa096;
+  background: transparent;
+  border: 0;
+  text-decoration: underline;
+  cursor: pointer;
+  align-self: flex-start;
+}
+
+.btn-link:hover {
+  color: #ff8a8a;
+}
+
+.btn-submit:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}

@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- tells Google not to list this page -->
+  <meta name="robots" content="noindex, nofollow">
+  <title>Add match | جحيم الحكيم</title>
+  <link rel="icon" type="image/png" href="icon.png">
+  <link rel="apple-touch-icon" href="icon.png">
+  <link rel="stylesheet" href="add-match.css">
+</head>
+<body>
+
+  <main class="wrap">
+
+    <h1>Add match</h1>
+    <p class="hint">Choisis les équipes, la date, l'heure et le stade. La page ajoute le match directement dans data.js sur GitHub.</p>
+
+    <form id="form">
+
+      <div class="teams">
+        <label>
+          Home
+          <select id="home" required></select>
+        </label>
+        <span class="vs">VS</span>
+        <label>
+          Away
+          <select id="away" required></select>
+        </label>
+      </div>
+
+      <div class="two">
+        <label>
+          Date
+          <input type="date" id="date">
+        </label>
+        <label>
+          Time
+          <input type="time" id="time">
+        </label>
+      </div>
+
+      <label>
+        Stadium
+        <select id="stadium"></select>
+      </label>
+
+      <label id="otherBox" hidden>
+        Other stadium
+        <input type="text" id="other" maxlength="80" dir="auto">
+      </label>
+
+      <label>
+        Score (optional, only if the match is already played)
+        <div class="score">
+          <input type="number" id="s1" min="0" max="99" placeholder="Home">
+          <span>-</span>
+          <input type="number" id="s2" min="0" max="99" placeholder="Away">
+        </div>
+      </label>
+
+      <label>
+        Note (optional)
+        <input type="text" id="note" maxlength="120" dir="auto" placeholder="Aggregate: ...">
+      </label>
+
+      <!-- GitHub settings: saved only in THIS browser (localStorage), never in the code -->
+      <details class="github" id="github">
+        <summary>GitHub settings</summary>
+
+        <label>
+          Repository (owner/name)
+          <input type="text" id="repo" placeholder="myname/my-site" autocomplete="off" spellcheck="false" dir="ltr">
+        </label>
+
+        <div class="two">
+          <label>
+            Branch
+            <input type="text" id="branch" value="main" autocomplete="off" spellcheck="false" dir="ltr">
+          </label>
+          <label>
+            File path
+            <input type="text" id="path" value="data.js" autocomplete="off" spellcheck="false" dir="ltr">
+          </label>
+        </div>
+
+        <label>
+          Token (fine-grained, only this repository)
+          <input type="password" id="token" autocomplete="off" spellcheck="false" dir="ltr">
+        </label>
+
+        <button type="button" class="btn-link" id="forget">Forget the token on this device</button>
+      </details>
+
+      <p class="message" id="message"></p>
+
+      <button type="submit" class="btn-submit" id="submit">Add to data.js</button>
+
+    </form>
+
+    <section class="result" id="result" hidden>
+      <p class="summary" id="summary"></p>
+      <pre id="code" dir="ltr"></pre>
+      <p class="steps" id="steps"></p>
+    </section>
+
+  </main>
+
+  <script type="module" src="add-match.js"></script>
+</body>
+</html>
